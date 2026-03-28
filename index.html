@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather App</title>
+  <style>
+    body{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        background: black;
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    }
+    .container{
+        width: 400px;
+        height: 400px;
+        background: grey;
+        text-align: center;
+        margin-left: 35%;
+        margin-top: 10%;
+        border-radius: 10%;
+        border: 5px solid white;
+    }
+    .container h1{
+        font-size: 35px;
+    }
+    .container input{
+        margin-top: 30px;
+        padding: 10px;
+        border: 2px black solid;
+        border-radius: 10px;
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif
+    }
+    .container button{
+        margin-top: 40px;
+        border: 2px black solid;
+        padding: 7px;
+        border-radius: 10px;
+        background-color: black;
+        color: white;
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif
+    }
+    .container button:hover{
+        background-color: white;
+        color: black;
+        cursor: pointer;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Weather App</h1>
+    <input type="text" id="weather-input" placeholder="Enter city name"><br>
+    <button onclick="getWeather()">Get Weather</button>
+
+    <h2 id="cityName"></h2>
+    <p id="temperature"></p>
+    <p id="description"></p>
+  </div>
+
+  <script>
+    async function getWeather() {
+      let wInput = document.getElementById('weather-input').value.trim();
+      let city = document.getElementById('cityName');
+      let temp = document.getElementById('temperature');
+      let des = document.getElementById('description');
+
+      let apiKey = 'ccb5038a29b61528079e02e2f0686c19';
+      let url = `https://api.openweathermap.org/data/2.5/weather?q=${wInput}&appid=${apiKey}&units=metric`;
+
+      if (wInput === "") {
+        city.textContent = "Please enter city name";
+        temp.textContent = "";
+        des.textContent = "";
+        return;
+      }
+
+        let response = await fetch(url);
+        let data = await response.json();
+
+
+        city.textContent = data.name;
+        temp.textContent = `Temperature: ${data.main.temp} °C`;
+        des.textContent = `Condition: ${data.weather[0].description}`;
+      
+     
+   
+    }
+  </script>
+</body>
+</html>
